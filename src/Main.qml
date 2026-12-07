@@ -219,8 +219,10 @@ ApplicationWindow {
         }
 
         function paint(ctx) {
-            const dpr = Screen.devicePixelRatio
-            ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
+            // Draw in item coordinates, the same space the magnets use.
+            // A device-pixel buffer that is only partly shown shifts the
+            // chalk onto one side of the window on a scaled display.
+            ctx.setTransform(1, 0, 0, 1, 0, 0)
 
             const glow = ctx.createRadialGradient(width / 2, height / 2, 30, width / 2, height / 2, Math.max(width, height) * 0.72)
             glow.addColorStop(0, "#244838")
@@ -277,7 +279,7 @@ ApplicationWindow {
         Canvas {
             id: chalk
             anchors.fill: parent
-            canvasSize: Qt.size(width * Screen.devicePixelRatio, height * Screen.devicePixelRatio)
+            antialiasing: true
             onPaint: board.paint(getContext("2d"))
             onWidthChanged: requestPaint()
             onHeightChanged: requestPaint()
@@ -366,37 +368,12 @@ ApplicationWindow {
                     }
                 }
 
-                Canvas {
+                Rectangle {
                     visible: magnet.ball
                     anchors.fill: parent
-                    onPaint: {
-                        const ctx = getContext("2d")
-                        const dpr = Screen.devicePixelRatio
-                        ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
-                        const c = width / 2
-                        const r = c - 1
-                        ctx.fillStyle = "#f7f4ec"
-                        ctx.beginPath()
-                        ctx.arc(c, c, r, 0, Math.PI * 2)
-                        ctx.fill()
-                        ctx.strokeStyle = "#1c1c1c"
-                        ctx.lineWidth = Math.max(1.2, width * 0.07)
-                        ctx.stroke()
-                        ctx.lineWidth = Math.max(1, width * 0.055)
-                        ctx.beginPath()
-                        ctx.arc(c, c, r * 0.4, 0, Math.PI * 2)
-                        ctx.stroke()
-                        for (let i = 0; i < 3; i++) {
-                            const angle = -Math.PI / 2 + i * (Math.PI * 2 / 3)
-                            ctx.beginPath()
-                            ctx.moveTo(c + Math.cos(angle) * r * 0.4, c + Math.sin(angle) * r * 0.4)
-                            ctx.lineTo(c + Math.cos(angle) * r * 0.92, c + Math.sin(angle) * r * 0.92)
-                            ctx.stroke()
-                        }
-                    }
-                    onWidthChanged: requestPaint()
-                    onHeightChanged: requestPaint()
-                    canvasSize: Qt.size(width * Screen.devicePixelRatio, height * Screen.devicePixelRatio)
+                    radius: width / 2
+                    color: "#ffffff"
+                    antialiasing: true
                 }
 
                 MouseArea {
