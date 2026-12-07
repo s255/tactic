@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=Tactic
+Name[da]=Taktik
+Name[de]=Taktik
+Comment=A magnetic chalkboard for football tactics
+Comment[da]=En magnettavle til fodboldtaktik
+Comment[de]=Magnettafel für die Fußballtaktik
+Exec=tactic
+Icon=tactic
+Terminal=false
+Categories=Education;
+StartupWMClass=tactic
